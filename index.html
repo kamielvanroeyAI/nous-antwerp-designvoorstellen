@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOUS Antwerp · 3 designvoorstellen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- primitives ---------- */
+:root{
+  --dye-picante:#c4432b; --dye-moss:#6a6f45; --dye-pink:#e2a3b3; --dye-iris:#7b76c2;
+  --dye-carbon:#2b2a2c; --dye-artichoke:#98a078; --dye-chocolate:#4a3229;
+  --ui-bg:#111; --ui-fg:#f2f2f0; --ui-dim:#a3a3a0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Instrument Sans",system-ui,sans-serif;background:#111;color:#111;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- switcher (presentatie-UI, hoort niet bij de designs) ---------- */
+.switch{position:sticky;top:0;z-index:50;background:var(--ui-bg);color:var(--ui-fg);display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid #2a2a2a}
+.switch b{font-weight:600;font-size:14px;white-space:nowrap}
+.switch span{color:var(--ui-dim);font-size:13px}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tabs button{font-size:13px;font-weight:500;padding:9px 14px;border-radius:999px;color:var(--ui-dim);border:1px solid #333;min-height:40px}
+.tabs button[aria-selected=true]{background:var(--ui-fg);color:#111;border-color:var(--ui-fg)}
+.dir{display:none}.dir.on{display:block}
+@media(max-width:720px){.switch span{display:none}.tabs button{padding:9px 11px}}
+
+/* ---------- toelichting per richting ---------- */
+.spec{background:#111;color:var(--ui-fg);padding:56px 24px 72px}
+.spec-in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:40px}
+.spec h2{font-size:28px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:12px}
+.spec h3{font-size:13px;font-weight:600;color:var(--ui-dim);margin-bottom:12px}
+.spec p,.spec li{font-size:15px;line-height:1.55;color:#d6d6d3}
+.spec ul{list-style:none;display:grid;gap:8px}
+.spec li{padding-left:16px;position:relative}
+.spec li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--ui-dim)}
+.chips{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ui-dim)}
+.chip i{width:22px;height:22px;border-radius:50%;border:1px solid #3a3a3a}
+@media(max-width:860px){.spec-in{grid-template-columns:1fr;gap:32px}}
+
+/* =====================================================
+   A · ATELIER  — galerie, rust, elk stuk een kunstwerk
+   ===================================================== */
+.dA{--bg:#f3f2f0;--surface:#e9e8e5;--ink:#1b1a19;--mute:#6b6966;--line:#d4d2ce;--sale:#8a2f2a;
+  background:var(--bg);color:var(--ink);font-family:"Instrument Sans",sans-serif}
+.dA .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:20px 40px;border-bottom:1px solid var(--line);font-size:13px}
+.dA .nav ul{display:flex;gap:28px;list-style:none}
+.dA .nav .r{justify-content:flex-end}
+.dA .logo{height:26px;width:auto;filter:invert(1)}
+.dA .hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(86vh,820px)}
+.dA .hero .txt{padding:64px 40px 48px;display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
+.dA h1{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(44px,6.2vw,92px);line-height:1;letter-spacing:-.025em}
+.dA h1 em{font-style:italic}
+.dA .lede{max-width:44ch;font-size:17px;line-height:1.55;color:var(--mute)}
+.dA .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;transition:background .2s ease-out}
+.dA .btn:hover{background:#3a3836}
+.dA .btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
+.dA .btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.dA .cta{display:flex;gap:12px;flex-wrap:wrap}
+.dA .hero .pic{position:relative;background:var(--surface);overflow:hidden}
+.dA .label{position:absolute;left:24px;bottom:24px;background:var(--bg);padding:14px 16px;font-size:12px;line-height:1.5;max-width:230px}
+.dA .label b{display:block;font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:19px;margin-bottom:2px}
+.dA .label span{color:var(--mute)}
+.dA .sec{padding:96px 40px}
+.dA .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px;gap:24px}
+.dA h2{font-family:"Newsreader",serif;font-weight:400;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em;line-height:1.05}
+.dA .sec-h a{font-size:14px;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.dA .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px}
+.dA .card .ph{aspect-ratio:3/4;background:var(--surface);overflow:hidden;position:relative}
+.dA .card .ph img{transition:opacity .32s ease-out}
+.dA .card .ph img+img{position:absolute;inset:0;opacity:0}
+.dA .card:hover .ph img+img{opacity:1}
+.dA .cap{padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px;line-height:1.45}
+.dA .cap b{font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:20px;line-height:1.2}
+.dA .cap .tech{grid-column:1/-1;color:var(--mute)}
+.dA .cap s{color:var(--mute);margin-right:6px}
+.dA .cap .was{color:var(--sale)}
+.dA .story{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center;background:var(--surface)}
+.dA .story .steps{display:grid;gap:0}
+.dA .step{display:grid;grid-template-columns:56px 1fr;padding:22px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.dA .step:last-child{border-bottom:1px solid var(--line)}
+.dA .step i{font-family:"Newsreader",serif;font-style:italic;font-size:22px;color:var(--mute)}
+.dA .step b{font-weight:600;display:block}
+.dA .step span{color:var(--mute)}
+.dA .story .pic{aspect-ratio:4/5;overflow:hidden}
+.dA .pdp{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.dA .pdp .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dA .pdp .imgs div{aspect-ratio:3/4;background:var(--surface);overflow:hidden}
+.dA .buy{position:sticky;top:80px;display:grid;gap:20px}
+.dA .buy h3{font-family:"Newsreader",serif;font-style:italic;font-weight:400;font-size:40px;line-height:1}
+.dA .buy .price{font-size:18px}
+.dA .buy .price s{color:var(--mute);margin-right:8px}
+.dA .buy p{font-size:15px;line-height:1.55;color:var(--mute);max-width:46ch}
+.dA .sizes{display:flex;gap:8px;flex-wrap:wrap}
+.dA .sizes button{min-width:52px;height:48px;border:1px solid var(--line);font-size:14px;transition:border-color .15s ease-out}
+.dA .sizes button:hover{border-color:var(--ink)}
+.dA .sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dA .sizes button:disabled{color:#a9a7a3;text-decoration:line-through;cursor:not-allowed}
+.dA .buy .btn{width:100%}
+.dA .facts{font-size:13px;color:var(--mute);display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.dA .facts div{display:flex;justify-content:space-between;gap:16px}
+.dA .facts b{color:var(--ink);font-weight:500}
+@media(max-width:860px){
+  .dA .nav{padding:16px 20px;grid-template-columns:auto 1fr}.dA .nav ul.l{display:none}
+  .dA .hero,.dA .story,.dA .pdp{grid-template-columns:1fr}
+  .dA .hero .pic{aspect-ratio:3/4;order:-1}.dA .hero .txt{padding:32px 20px 40px}
+  .dA .sec{padding:56px 20px}.dA .grid{grid-template-columns:1fr 1fr;gap:28px 12px}
+  .dA .story{gap:32px}.dA .buy{position:static}
+}
+
+/* =====================================================
+   B · DYE LAB — kleur stuurt alles, speels en direct
+   ===================================================== */
+.dB{--dye:var(--dye-pink);--bg:#fbfaf8;--ink:#141313;--mute:#63605c;--line:#e4e1dc;
+  background:var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;transition:--dye .3s}
+.dB .bar{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font-size:13px;font-weight:500;padding:10px 0}
+.dB .bar div{display:inline-block;animation:mq 36s linear infinite}
+.dB .bar span{margin:0 22px}
+.dB .bar span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dye);margin-right:22px;transition:background .3s ease-out}
+@keyframes mq{to{transform:translateX(-50%)}}
+.dB .nav{display:flex;align-items:center;gap:32px;padding:18px 32px;font-size:15px;font-weight:500}
+.dB .logo{height:30px;width:auto;filter:invert(1)}
+.dB .nav ul{display:flex;gap:6px;list-style:none;margin-left:8px}
+.dB .nav li a{padding:10px 14px;border-radius:999px;display:block;transition:background .15s ease-out}
+.dB .nav li a:hover{background:var(--line)}
+.dB .nav .bag{margin-left:auto;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px}
+.dB .hero{margin:0 16px;border-radius:28px;background:color-mix(in oklab,var(--dye) 34%,var(--bg));transition:background .35s ease-out;display:grid;grid-template-columns:1.15fr 1fr;gap:24px;padding:48px 48px 0;overflow:hidden;min-height:min(80vh,760px)}
+.dB h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(54px,8.6vw,136px);line-height:.88;letter-spacing:-.045em}
+.dB .hero .txt{display:flex;flex-direction:column;gap:28px;padding-bottom:48px}
+.dB .hero p{font-size:18px;line-height:1.5;max-width:40ch}
+.dB .pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;transition:transform .15s ease-out}
+.dB .pill:active{transform:scale(.97)}
+.dB .sw-h{font-size:14px;font-weight:600;margin-top:auto}
+.dB .sw{display:flex;gap:10px;flex-wrap:wrap}
+.dB .sw button{display:flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:500;border:2px solid transparent;min-height:44px;transition:border-color .15s ease-out}
+.dB .sw button i{width:28px;height:28px;border-radius:50%}
+.dB .sw button[aria-pressed=true]{border-color:var(--ink)}
+.dB .hero .pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.dB .hero .pics div{border-radius:20px 20px 0 0;overflow:hidden;aspect-ratio:3/4.4;background:var(--bg)}
+.dB .hero .pics div:first-child{aspect-ratio:3/5}
+.dB .hero .pics img{transition:opacity .25s ease-out}
+.dB .sec{padding:72px 32px}
+.dB h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,64px);letter-spacing:-.04em;line-height:.95;margin-bottom:32px}
+.dB h2 u{text-decoration:none;background:linear-gradient(transparent 62%,var(--dye) 62%);transition:background .3s}
+.dB .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dB .card{position:relative}
+.dB .card .ph{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#efedea;position:relative}
+.dB .card .ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.dB .card:hover .ph img{transform:scale(1.04)}
+.dB .tag{position:absolute;top:12px;left:12px;background:var(--bg);border-radius:999px;font-size:12px;font-weight:600;padding:6px 10px;display:flex;align-items:center;gap:6px}
+.dB .tag i{width:10px;height:10px;border-radius:50%}
+.dB .quick{position:absolute;left:10px;right:10px;bottom:10px;background:var(--bg);border-radius:14px;padding:10px;display:flex;gap:6px;align-items:center;transform:translateY(12px);opacity:0;transition:transform .2s ease-out,opacity .2s ease-out}
+.dB .card:hover .quick,.dB .card:focus-within .quick{transform:none;opacity:1}
+.dB .quick span{font-size:12px;font-weight:600;margin-right:auto;padding-left:4px}
+.dB .quick button{min-width:40px;height:40px;border-radius:10px;background:#efedea;font-size:13px;font-weight:600;transition:background .15s,color .15s}
+.dB .quick button:hover{background:var(--ink);color:var(--bg)}
+.dB .meta{display:flex;justify-content:space-between;gap:12px;padding:12px 4px 0;font-size:15px;font-weight:500}
+.dB .meta small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.dB .meta s{color:var(--mute);font-weight:400;margin-right:6px}
+.dB .split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 16px}
+.dB .panel{border-radius:28px;padding:40px;min-height:420px;display:flex;flex-direction:column;gap:16px;overflow:hidden;position:relative}
+.dB .panel.dark{background:var(--ink);color:var(--bg)}
+.dB .panel.dye{background:linear-gradient(180deg,var(--dye-carbon) 0%,var(--dye-carbon) 46%,#e9dfd2 50%,var(--dye-chocolate) 56%,var(--dye-chocolate) 100%);color:#fff}
+.dB .panel h3{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,44px);letter-spacing:-.035em;line-height:1}
+.dB .panel p{font-size:16px;line-height:1.5;max-width:38ch}
+.dB .panel .pill{align-self:flex-start;margin-top:auto;background:var(--bg);color:var(--ink)}
+.dB .look{display:flex;gap:10px;margin-top:auto;align-items:center}
+.dB .look .t{width:84px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#efedea;flex:none}
+.dB .look b{font-size:22px;color:#8d8a86}
+.dB .sticky{margin:48px 16px 24px;background:var(--ink);color:var(--bg);border-radius:20px;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:14px;font-size:14px}
+.dB .sticky .t{width:44px;height:56px;border-radius:8px;overflow:hidden;flex:none}
+.dB .sticky b{display:block;font-size:15px}
+.dB .sticky small{color:#b5b2ad}
+.dB .sticky .pill{margin-left:auto;background:var(--dye);color:var(--ink);min-height:48px;transition:background .3s}
+@media(max-width:860px){
+  .dB .nav{padding:14px 16px}.dB .nav ul{display:none}
+  .dB .hero{grid-template-columns:1fr;padding:28px 20px 0;margin:0 8px;border-radius:22px}
+  .dB .sec{padding:48px 16px}.dB .grid{grid-template-columns:1fr 1fr;gap:20px 10px}
+  .dB .quick{display:none}.dB .split{grid-template-columns:1fr;margin:0 8px}.dB .panel{padding:28px;min-height:340px}
+  .dB .sticky{margin:32px 8px 16px}.dB .sticky small{display:none}
+}
+
+/* =====================================================
+   C · RUNWAY — donker, filmisch, shop the look
+   ===================================================== */
+.dC{--bg:#131211;--surface:#1d1c1a;--ink:#efece6;--mute:#9b978f;--line:#2e2c29;--hot:#d9583c;
+  background:var(--bg);color:var(--ink);font-family:"Archivo",sans-serif}
+.dC .hero{position:relative;height:min(92vh,880px);overflow:hidden}
+.dC .hero video{position:absolute;inset:0}
+.dC .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,18,17,.55) 0%,rgba(19,18,17,0) 30%,rgba(19,18,17,.1) 55%,rgba(19,18,17,.88) 100%)}
+.dC .nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;align-items:center;gap:32px;padding:22px 36px;font-size:13px;font-weight:500;font-stretch:112%}
+.dC .logo{height:24px;width:auto}
+.dC .nav ul{display:flex;gap:28px;list-style:none;margin-left:auto}
+.dC .hero .txt{position:absolute;z-index:2;left:36px;right:36px;bottom:36px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px}
+.dC h1{font-weight:800;font-stretch:125%;font-size:clamp(46px,9vw,150px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase}
+.dC .hero aside{display:grid;gap:16px;max-width:300px;font-size:15px;line-height:1.5;color:#d9d5cd}
+.dC .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;font-stretch:112%;text-transform:uppercase;letter-spacing:.04em;transition:background .2s ease-out}
+.dC .btn:hover{background:#fff}
+.dC .btn.hot{background:var(--hot);color:#160b08}
+.dC .sec{padding:88px 36px}
+.dC .sec-h{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.dC h2{font-weight:800;font-stretch:125%;font-size:clamp(30px,4.4vw,64px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+.dC .sec-h p{color:var(--mute);font-size:15px;max-width:36ch;line-height:1.5}
+.dC .looks{display:grid;grid-template-columns:7fr 5fr;gap:16px}
+.dC .lookpic{position:relative;aspect-ratio:4/5;overflow:hidden;background:#e9e7e4}
+.dC .dot{position:absolute;width:44px;height:44px;margin:-22px;display:grid;place-items:center}
+.dC .dot i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.35);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%,100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.dC .dot span{position:absolute;left:36px;white-space:nowrap;background:var(--bg);color:var(--ink);font-size:12px;font-weight:500;padding:7px 10px}
+.dC .lookside{background:var(--surface);padding:32px;display:flex;flex-direction:column;gap:0}
+.dC .lookside h3{font-weight:700;font-stretch:118%;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:20px}
+.dC .item{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.dC .item .t{aspect-ratio:3/4;background:#e9e7e4;overflow:hidden}
+.dC .item b{display:block;font-weight:600;font-size:16px}
+.dC .item small{color:var(--mute);font-size:13px}
+.dC .item .p{text-align:right;font-size:15px}
+.dC .item .p s{display:block;color:var(--mute);font-size:13px}
+.dC .total{margin-top:auto;padding-top:24px;border-top:1px solid var(--line);display:grid;gap:16px}
+.dC .total div{display:flex;justify-content:space-between;font-size:15px}
+.dC .total div b{font-size:22px;font-weight:700}
+.dC .total .btn{width:100%}
+.dC .rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(24vw,320px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-color:#555 transparent}
+.dC .tile{scroll-snap-align:start}
+.dC .tile .ph{aspect-ratio:3/4;background:#e9e7e4;overflow:hidden;position:relative}
+.dC .tile .ph img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.dC .tile:hover .ph img{transform:scale(1.05)}
+.dC .tile .n{position:absolute;top:10px;left:10px;background:var(--bg);color:var(--ink);font-size:11px;font-weight:600;padding:5px 8px;font-stretch:112%;text-transform:uppercase;letter-spacing:.04em}
+.dC .tile .m{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:14px}
+.dC .tile .m b{font-weight:600;text-transform:uppercase;font-stretch:112%}
+.dC .tile .m small{display:block;color:var(--mute);font-size:13px;text-transform:none;font-stretch:100%;font-weight:400}
+.dC .band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr)}
+.dC .band div{padding:36px;border-left:1px solid var(--line)}
+.dC .band div:first-child{border-left:0}
+.dC .band b{display:block;font-weight:800;font-stretch:125%;font-size:clamp(28px,3.4vw,48px);letter-spacing:-.03em;line-height:1}
+.dC .band span{color:var(--mute);font-size:14px;display:block;margin-top:10px}
+@media(max-width:860px){
+  .dC .nav{padding:16px 20px}.dC .nav ul{display:none}
+  .dC .hero .txt{grid-template-columns:1fr;left:20px;right:20px;bottom:24px}
+  .dC .sec{padding:56px 20px}.dC .sec-h{flex-direction:column;align-items:flex-start}
+  .dC .looks{grid-template-columns:1fr}.dC .rail{grid-auto-columns:62vw}
+  .dC .band{grid-template-columns:1fr}.dC .band div{border-left:0;border-top:1px solid var(--line);padding:24px 20px}.dC .band div:first-child{border-top:0}
+  .dC .dot span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="switch">
+  <b>NOUS Antwerp</b><span>3 designrichtingen op basis van de echte producten en foto’s</span>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-d="A">A · Atelier</button>
+    <button role="tab" aria-selected="false" data-d="B">B · Dye Lab</button>
+    <button role="tab" aria-selected="false" data-d="C">C · Runway</button>
+  </div>
+</div>
+
+<!-- ============ A ============ -->
+<section class="dir dA on" id="dA">
+  <nav class="nav">
+    <ul class="l"><li><a href="#">New in</a></li><li><a href="#">Kaftans</a></li><li><a href="#">Dresses</a></li><li><a href="#">Knitwear</a></li><li><a href="#">Archive sale</a></li></ul>
+    <img class="logo" data-logo alt="NOUS">
+    <ul class="r"><li><a href="#">Our story</a></li><li><a href="#">Search</a></li><li><a href="#">Bag (0)</a></li></ul>
+  </nav>
+  <div class="hero">
+    <div class="txt">
+      <h1>Every piece begins as a <em>blank canvas.</em></h1>
+      <p class="lede">Belgian womenswear, dyed by hand. The colour settles differently every time, so the piece you receive exists only once.</p>
+      <div class="cta"><a class="btn" href="#">Shop Autumn Winter 26</a><a class="btn ghost" href="#">How we dye</a></div>
+    </div>
+    <div class="pic">
+      <img data-i="LORE-KAFTAN-N1172-sunset_carbon.jpg" data-w="1200" alt="Model in de LORE kaftan, sunset carbon">
+      <div class="label"><b>Lore kaftan</b>Sunset carbon · dip-dyed viscose<br><span class="num">€ 319</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>New arrivals</h2><a href="#">View all 60 pieces</a></div>
+    <div class="grid" data-grid="A"></div>
+  </div>
+
+  <div class="sec story">
+    <div class="pic"><img data-i="LORE-KAFTAN-N1059-arrows_autumn.jpg" data-w="1100" alt="LORE kaftan in zijde, arrows autumn"></div>
+    <div>
+      <h2 style="margin-bottom:32px">From undyed cloth to one of one</h2>
+      <div class="steps">
+        <div class="step"><i>i.</i><div><b>Blanco</b><span>Each garment is cut and sewn undyed: a simple, untouched foundation.</span></div></div>
+        <div class="step"><i>ii.</i><div><b>Dyed by hand</b><span>Shibori, ombre, overdye and airbrush. Traditional and modern techniques, applied piece by piece.</span></div></div>
+        <div class="step"><i>iii.</i><div><b>Never repeated</b><span>Subtle variations and a depth of colour that machines can’t replicate.</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec pdp">
+    <div class="imgs">
+      <div><img data-i="PILAR-PANTS-N1045-twist_moss.jpg" alt="PILAR pants twist moss"></div>
+      <div><img data-i="PILAR-PANTS-N1045-twist_moss-1.jpg" alt="PILAR pants detail"></div>
+    </div>
+    <div class="buy">
+      <h3>Pilar pants</h3>
+      <div class="price num"><s>€ 309</s>€ 149</div>
+      <p>Elasticated waistband, slant pockets, slightly tapered. Hand-dyed with a Japanese-inspired shibori technique. Truly one of a kind.</p>
+      <div class="sizes" data-sizes>
+        <button disabled>XS</button><button>S</button><button aria-pressed="true">M</button><button>L</button><button disabled>XL</button>
+      </div>
+      <a class="btn" href="#">Add to bag · € 149</a>
+      <div class="facts">
+        <div><span>Technique</span><b>Shibori twist, by hand</b></div>
+        <div><span>Material</span><b>100% cupro viscose</b></div>
+        <div><span>Complete the look</span><b>Joelle shirt, twist moss</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="spec dir on" data-spec="A"><div class="spec-in">
+  <div><h2>A · Atelier</h2><p>“Een galerie waar elk kledingstuk als uniek werk hangt: stil, precies, met het verfproces als bewijs.”</p>
+    <div class="chips"><span class="chip"><i style="background:#f3f2f0"></i>studiowit</span><span class="chip"><i style="background:#e9e8e5"></i>vlak</span><span class="chip"><i style="background:#1b1a19"></i>inkt</span><span class="chip"><i style="background:#8a2f2a"></i>sale</span></div>
+    <p style="margin-top:16px;font-size:13px;color:#a3a3a0">Newsreader italic (productnamen, koppen) + Instrument Sans (UI)</p></div>
+  <div><h3>Signatuur en features</h3><ul>
+    <li>“Museumlabel” bij elk stuk: naam, techniek, materiaal</li>
+    <li>Verfproces in 3 stappen als vertrouwensblok</li>
+    <li>Rustige hover: tweede foto vervaagt in</li>
+    <li>Koopblok blijft plakken, maten met echte voorraad</li>
+    <li>“Complete the look” uit jullie eigen productteksten</li></ul></div>
+  <div><h3>Verkoopt omdat</h3><ul>
+    <li>Rechtvaardigt de prijs (€ 159–389) via vakmanschap</li>
+    <li>Sterkst voor kaftans, knitwear en internationale klanten</li>
+    <li>Tijdloos: werkt elk seizoen zonder herontwerp</li>
+    <li>Risico: minder “fun”, minder impuls bij sale</li></ul></div>
+</div></div>
+
+<!-- ============ B ============ -->
+<section class="dir dB" id="dB">
+  <div class="bar"><div>
+    <span>Hand-dyed, every piece unique</span><span>Designed in Antwerp</span><span>Ships to 40 countries</span><span>Archive sale now on</span>
+    <span>Hand-dyed, every piece unique</span><span>Designed in Antwerp</span><span>Ships to 40 countries</span><span>Archive sale now on</span>
+  </div></div>
+  <nav class="nav">
+    <img class="logo" data-logo alt="NOUS">
+    <ul><li><a href="#">New in</a></li><li><a href="#">Kaftans</a></li><li><a href="#">Denim</a></li><li><a href="#">Knitwear</a></li><li><a href="#">Sale</a></li><li><a href="#">Our story</a></li></ul>
+    <a class="bag" href="#">Bag · 0</a>
+  </nav>
+  <div class="hero">
+    <div class="txt">
+      <h1>Be bold,<br>be unique.</h1>
+      <p>Hand-dyed womenswear from Antwerp. Pick your colour and we’ll show you everything dyed in it.</p>
+      <div><a class="pill" href="#" data-b-cta>Shop pink</a></div>
+      <div class="sw-h">Shop by dye</div>
+      <div class="sw" data-sw></div>
+    </div>
+    <div class="pics"><div><img data-b-img="0" alt=""></div><div><img data-b-img="1" alt=""></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>Fresh out of the <u>dye bath</u></h2>
+    <div class="grid" data-grid="B"></div>
+  </div>
+
+  <div class="split">
+    <div class="panel dye">
+      <h3>One dip.<br>Never the same twice.</h3>
+      <p>The line where two colours meet lands differently on every kaftan. That’s the point.</p>
+      <a class="pill" href="#">See how we dye</a>
+    </div>
+    <div class="panel dark">
+      <h3>Get the full look</h3>
+      <p>Joelle shirt + Pilar pants in twist moss. Add both with one tap.</p>
+      <div class="look">
+        <div class="t"><img data-i="JOELLE-SHIRT-N1005-twist_moss-1.jpg" data-w="300" alt="JOELLE shirt"></div><b>+</b>
+        <div class="t"><img data-i="PILAR-PANTS-N1045-twist_moss.jpg" data-w="300" alt="PILAR pants"></div>
+        <a class="pill" href="#" style="margin:0 0 0 auto">Add both · € 298</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sticky">
+    <div class="t"><img data-b-img="0" data-w="200" alt=""></div>
+    <div><b data-b-name>Frances sweater</b><small>Blijft onderaan plakken op gsm: maat kiezen en toevoegen zonder scrollen</small></div>
+    <a class="pill num" href="#" data-b-price>Add · € 199</a>
+  </div>
+</section>
+<div class="spec dir" data-spec="B"><div class="spec-in">
+  <div><h2>B · Dye Lab</h2><p>“De verf kleurt de winkel: kies een tint en de hele site verkleurt mee. Luid, speels, snel kopen.”</p>
+    <div class="chips"><span class="chip"><i style="background:var(--dye-pink)"></i>pink</span><span class="chip"><i style="background:var(--dye-picante)"></i>picante</span><span class="chip"><i style="background:var(--dye-moss)"></i>moss</span><span class="chip"><i style="background:var(--dye-iris)"></i>iris</span><span class="chip"><i style="background:var(--dye-artichoke)"></i>artichoke</span><span class="chip"><i style="background:var(--dye-carbon)"></i>carbon</span></div>
+    <p style="margin-top:16px;font-size:13px;color:#a3a3a0">Bricolage Grotesque 800 (koppen) + DM Sans (UI). Kleuren komen uit jullie eigen kleurnamen.</p></div>
+  <div><h3>Signatuur en features</h3><ul>
+    <li>“Shop by dye”: klik hierboven op een kleur en alles verkleurt</li>
+    <li>Quick add: maat kiezen op de productkaart zelf</li>
+    <li>Plakkende koopbalk op gsm</li>
+    <li>“Full look” in één tik (hogere bonwaarde)</li>
+    <li>Dip-dye-overgang als eigen beeldmerk</li></ul></div>
+  <div><h3>Verkoopt omdat</h3><ul>
+    <li>Kortste weg van binnenkomen naar winkelmandje</li>
+    <li>Sterkst op gsm en voor Instagram-verkeer</li>
+    <li>Kleur = jullie USP, hier zit hij in de navigatie zelf</li>
+    <li>Risico: oogt jonger en minder “luxe” dan A</li></ul></div>
+</div></div>
+
+<!-- ============ C ============ -->
+<section class="dir dC" id="dC">
+  <div class="hero">
+    <video autoplay muted loop playsinline preload="metadata" poster="https://nous-antwerp.com/cdn/shop/files/preview_images/a899a4500d5f4abd9af7632f788fb019.thumbnail.0000000000_1100x.jpg">
+      <source src="https://nous-antwerp.com/cdn/shop/videos/c/vp/a899a4500d5f4abd9af7632f788fb019/a899a4500d5f4abd9af7632f788fb019.HD-1080p-7.2Mbps-90448616.mp4" type="video/mp4">
+    </video>
+    <nav class="nav">
+      <img class="logo" data-logo alt="NOUS">
+      <ul><li><a href="#">New in</a></li><li><a href="#">Shop</a></li><li><a href="#">Looks</a></li><li><a href="#">Our story</a></li><li><a href="#">Bag (0)</a></li></ul>
+    </nav>
+    <div class="txt">
+      <h1>Autumn<br>Winter 26</h1>
+      <aside>
+        <p>60 pieces, dyed by hand. Quilted bombers, mohair knits, silk kaftans.</p>
+        <a class="btn" href="#">Shop the collection</a>
+      </aside>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><h2>Shop<br>the look</h2><p>Tik op een punt in de foto om het stuk te zien. Eén knop zet de hele look in het mandje.</p></div>
+    <div class="looks">
+      <div class="lookpic">
+        <img data-i="JOELLE-SHIRT-N1005-twist_moss-1.jpg" data-w="1200" alt="Look: JOELLE shirt en PILAR pants in twist moss">
+        <button class="dot" style="left:52%;top:34%" aria-label="Joelle shirt"><i></i><span>Joelle shirt · € 149</span></button>
+        <button class="dot" style="left:44%;top:78%" aria-label="Pilar pants"><i></i><span>Pilar pants · € 149</span></button>
+      </div>
+      <div class="lookside">
+        <h3>Look 01 · Twist moss</h3>
+        <div class="item"><div class="t"><img data-i="JOELLE-SHIRT-N1005-twist_moss.jpg" data-w="200" alt=""></div><div><b>Joelle shirt</b><small>Shibori twist · boxy fit</small></div><div class="p num"><s>€ 289</s>€ 149</div></div>
+        <div class="item"><div class="t"><img data-i="PILAR-PANTS-N1045-twist_moss.jpg" data-w="200" alt=""></div><div><b>Pilar pants</b><small>Shibori twist · tapered</small></div><div class="p num"><s>€ 309</s>€ 149</div></div>
+        <div class="total">
+          <div><span>Full look</span><b class="num">€ 298</b></div>
+          <a class="btn hot" href="#">Add full look to bag</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec" style="padding-top:0">
+    <div class="sec-h"><h2>New in</h2><p>Sleep of scroll opzij. Lichte fotovlakken als contactafdrukken op een donkere tafel.</p></div>
+    <div class="rail" data-grid="C" tabindex="0"></div>
+  </div>
+
+  <div class="band">
+    <div><b>1 of 1</b><span>Every piece is dyed by hand, so no two are alike.</span></div>
+    <div><b class="num">40</b><span>Countries we ship to from Antwerp.</span></div>
+    <div><b>AW26</b><span>60 new pieces in the current collection.</span></div>
+  </div>
+</section>
+<div class="spec dir" data-spec="C"><div class="spec-in">
+  <div><h2>C · Runway</h2><p>“Een modefilm waarin je kunt winkelen: donker, groot, in beweging, en elke look is één klik.”</p>
+    <div class="chips"><span class="chip"><i style="background:#131211"></i>carbon</span><span class="chip"><i style="background:#1d1c1a"></i>vlak</span><span class="chip"><i style="background:#efece6"></i>bone</span><span class="chip"><i style="background:#d9583c"></i>picante (alleen koopknop)</span></div>
+    <p style="margin-top:16px;font-size:13px;color:#a3a3a0">Archivo Expanded 800 (koppen, sluit aan bij het logo) + Archivo (UI)</p></div>
+  <div><h3>Signatuur en features</h3><ul>
+    <li>Jullie eigen campagnevideo schermvullend als opener</li>
+    <li>Shop-the-look met aanklikbare punten in de foto</li>
+    <li>Horizontale “rail” om door de collectie te slepen</li>
+    <li>Eén accentkleur, enkel op de koopknop</li>
+    <li>Lookbook per seizoen als eigen pagina</li></ul></div>
+  <div><h3>Verkoopt omdat</h3><ul>
+    <li>Hoogste bonwaarde: verkoopt outfits, geen losse stuks</li>
+    <li>Meeste “wow”, sterk voor merkbekendheid en pers</li>
+    <li>Onderscheidt zich het meest van andere Belgische labels</li>
+    <li>Risico: vraagt elk seizoen nieuwe video en lookfoto’s</li></ul></div>
+</div></div>
+
+<script>
+const CDN='https://cdn.shopify.com/s/files/1/0841/8852/8973/files/';
+const src=(n,w=800)=>CDN+n+'?width='+w;
+const LOGO='https://nous-antwerp.com/cdn/shop/files/nous.svg';
+document.querySelectorAll('[data-logo]').forEach(i=>i.src=LOGO);
+document.querySelectorAll('img[data-i]').forEach(i=>{i.src=src(i.dataset.i,i.dataset.w||800);i.loading='lazy'});
+
+const P=[
+ {n:'Louisa knit',c:'Ombre picante',t:'Hand-dyed mohair & baby alpaca',p:375,dye:'picante',a:'LOUISA-KNITWEAR-N1158-ombre_picante_59fe554c-4472-4c70-98cd-08c9cdbfe66b.jpg',b:'LOUISA-KNITWEAR-N1158-ombre_picante-1.jpg',s:['XS/S','M/L']},
+ {n:'Danny denim',c:'Clouds pink',t:'Cloud-dyed denim, Italy',p:249,dye:'pink',a:'DANNY_clouds-PANTS-N1021-clouds_pink-1.jpg',b:'DANNY_clouds-PANTS-N1021-clouds_pink.jpg',s:['34','36','40']},
+ {n:'Jolie denim jacket',c:'Clouds artichoke',t:'Cloud-dyed denim bomber',p:369,dye:'artichoke',a:'JOLIE-JACKET-N1121-clouds_artichoke.jpg',b:'JOLIE-JACKET-N1121-clouds_artichoke-1.jpg',s:['XS/S','M/L']},
+ {n:'Christa blouse',c:'Plaid print carbon',t:'Exclusive print, fluid viscose',p:179,dye:'carbon',a:'CHRISTA-BLOUSE-N1127-plaid_print_carbon.jpg',b:'CHRISTA-BLOUSE-N1127-plaid_print_carbon-1.jpg',s:['XS','S','M','L']},
+ {n:'Amy skirt',c:'Overdye picante',t:'Overdyed, paperbag waist',p:159,dye:'picante',a:'AMY-SKIRT-N1160-overdye_picante.jpg',b:'AMY-SKIRT-N1160-overdye_picante-1.jpg',s:['XS','S','M','L']},
+ {n:'Macy jacket',c:'Digital ombre chocolate',t:'Quilted bomber, soft ombre',p:269,dye:'chocolate',a:'MACY-JACKET-N1173-digital_ombre-2.jpg',b:'MACY-JACKET-N1173-digital_ombre-3.jpg',s:['XS/S','M/L']},
+ {n:'Pilar pants',c:'Twist moss',t:'Shibori twist, cupro viscose',p:149,was:309,dye:'moss',a:'PILAR-PANTS-N1045-twist_moss.jpg',b:'PILAR-PANTS-N1045-twist_moss-1.jpg',s:['S','M','L']},
+];
+const eur=n=>'€ '+n;
+const price=p=>(p.was?`<s>${eur(p.was)}</s>`:'')+`<span class="${p.was?'was':''}">${eur(p.p)}</span>`;
+
+document.querySelector('[data-grid=A]').innerHTML=P.slice(0,4).map(p=>`
+ <a class="card" href="#"><div class="ph"><img src="${src(p.a,700)}" alt="${p.n}, ${p.c}" loading="lazy"><img src="${src(p.b,700)}" alt="" loading="lazy"></div>
+ <div class="cap"><b>${p.n}</b><span class="num">${price(p)}</span><span class="tech">${p.c} · ${p.t}</span></div></a>`).join('');
+
+document.querySelector('[data-grid=B]').innerHTML=[P[0],P[2],P[4],P[6]].map(p=>`
+ <div class="card"><div class="ph"><img src="${src(p.a,700)}" alt="${p.n}, ${p.c}" loading="lazy">
+ <span class="tag"><i style="background:var(--dye-${p.dye})"></i>${p.c.split(' ').pop()}</span>
+ <div class="quick"><span>Quick add</span>${p.s.map(s=>`<button>${s}</button>`).join('')}</div></div>
+ <div class="meta"><div>${p.n}<small>${p.c}</small></div><div class="num">${p.was?`<s>${eur(p.was)}</s>`:''}${eur(p.p)}</div></div></div>`).join('');
+
+document.querySelector('[data-grid=C]').innerHTML=P.map((p,i)=>`
+ <a class="tile" href="#"><div class="ph"><img src="${src(i%2?p.b:p.a,700)}" alt="${p.n}, ${p.c}" loading="lazy">${p.was?'<span class="n">Archive</span>':i<3?'<span class="n">New</span>':''}</div>
+ <div class="m"><b>${p.n}<small>${p.c}</small></b><span class="num">${eur(p.p)}</span></div></a>`).join('');
+
+/* B: shop by dye */
+const DYES={
+ pink:{name:'Frances sweater',p:199,imgs:['FRANCES_clouds-SWEATER-N1019-pink.jpg','DANNY_clouds-PANTS-N1021-clouds_pink.jpg']},
+ picante:{name:'Louisa knit',p:375,imgs:['LOUISA-KNITWEAR-N1158-ombre_picante_59fe554c-4472-4c70-98cd-08c9cdbfe66b.jpg','AMY-SKIRT-N1160-overdye_picante.jpg']},
+ moss:{name:'Joelle shirt',p:149,imgs:['JOELLE-SHIRT-N1005-twist_moss-1.jpg','PILAR-PANTS-N1045-twist_moss.jpg']},
+ iris:{name:'Danny denim',p:249,imgs:['DANNY_clouds-PANTS-N1021-clouds_iris.jpg','DANNY_clouds-PANTS-N1021-clouds_iris-1.jpg']},
+ artichoke:{name:'Jolie denim jacket',p:369,imgs:['JOLIE-JACKET-N1121-clouds_artichoke.jpg','JOLIE-JACKET-N1121-clouds_artichoke-1.jpg']},
+ carbon:{name:'Lore kaftan',p:319,imgs:['LORE-KAFTAN-N1172-sunset_carbon.jpg','CHRISTA-BLOUSE-N1127-plaid_print_carbon.jpg']},
+};
+const dB=document.getElementById('dB'),sw=document.querySelector('[data-sw]');
+sw.innerHTML=Object.keys(DYES).map(k=>`<button data-k="${k}" aria-pressed="${k==='pink'}"><i style="background:var(--dye-${k})"></i>${k[0].toUpperCase()+k.slice(1)}</button>`).join('');
+function setDye(k){
+  const d=DYES[k];dB.style.setProperty('--dye',`var(--dye-${k})`);
+  sw.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  dB.querySelectorAll('[data-b-img]').forEach(i=>{const n=d.imgs[+i.dataset.bImg];i.style.opacity=0;const im=new Image();im.onload=()=>{i.src=im.src;i.style.opacity=1};im.src=src(n,i.dataset.w||800)});
+  dB.querySelector('[data-b-cta]').textContent='Shop '+k;
+  dB.querySelector('[data-b-name]').textContent=d.name;
+  dB.querySelector('[data-b-price]').textContent='Add · '+eur(d.p);
+}
+sw.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setDye(b.dataset.k)});
+setDye('pink');
+
+/* A: maatkeuze */
+document.querySelector('[data-sizes]').addEventListener('click',e=>{const b=e.target.closest('button:not(:disabled)');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.removeAttribute('aria-pressed'));b.setAttribute('aria-pressed','true')});
+
+/* switcher */
+const tabs=document.querySelectorAll('.tabs button');
+function show(d){
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.d===d));
+  document.querySelectorAll('section.dir').forEach(s=>s.classList.toggle('on',s.id==='d'+d));
+  document.querySelectorAll('[data-spec]').forEach(s=>s.classList.toggle('on',s.dataset.spec===d));
+  scrollTo({top:0});history.replaceState(null,'','#'+d);
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.d)));
+const fromHash=()=>{if(['#A','#B','#C'].includes(location.hash))show(location.hash[1])};
+addEventListener('hashchange',fromHash);fromHash();
+</script>
+</body>
+</html>
